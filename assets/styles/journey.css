@@ -46,10 +46,6 @@
 .journey-scene:has(#journey-visit:checked) #journey-note-visit { opacity: 1; visibility: visible; transform: none; }
 .journey-note h3 { max-width: 31ch; font-size: clamp(22px, 2.15vw, 29px); font-weight: 500; line-height: 1.3; letter-spacing: -.025em; text-wrap: initial; }
 .journey-note p { margin-top: 14px; max-width: 62ch; color: var(--muted); font-size: 15px; line-height: 1.75; }
-.journey-controls { display: flex; flex-direction: column; align-items: end; gap: 8px; flex-shrink: 0; padding-bottom: 2px; }
-.journey-hint { color: var(--muted); font-size: 12px; }
-.journey-replay { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 0 8px 12px; border: 0; background: transparent; color: var(--accent) !important; font-size: 13px !important; }
-.journey-replay:hover { text-decoration: underline; text-underline-offset: .3em; }
 @media (prefers-reduced-motion: no-preference) {
   .journey-node.is-active circle:first-child { animation: node-pulse 700ms ease-out; transform-box: fill-box; transform-origin: center; }
   .journey-scene.is-arrived .journey-arrival-wave { animation: arrival-ripple 1000ms ease-out; transform-box: fill-box; transform-origin: center; }
@@ -64,7 +60,6 @@
   .journey-map { margin-bottom: 24px; }
   .journey-label--visit span { font-size: 11px; }
   .journey-bottom { padding: 12px 32px 32px; gap: 32px; }
-  .journey-controls { max-width: 170px; text-align: right; }
 }
 @media (max-width: 700px) {
   .journey-heading { flex-direction: column; gap: 24px; margin-bottom: 32px; }
@@ -88,16 +83,12 @@
   .journey-bottom { align-items: stretch; flex-direction: column; padding: 20px 28px 28px; gap: 24px; }
   .journey-note h3 { font-size: 23px; }
   .journey-note p { font-size: 14px; margin-top: 12px; }
-  .journey-controls { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; max-width: none; text-align: left; }
-  .journey-replay { padding-left: 0; }
 }
 @media (max-width: 359px) {
   .journey-bottom { padding: 20px 22px 24px; }
   .journey-label--visit strong { font-size: 25px; }
   .journey-label--visit span { font-size: 11px; }
   .journey-note h3 { font-size: 21px; }
-  .journey-controls { gap: 8px; }
-  .journey-replay { font-size: 12px !important; gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .journey-note { transition: none; transform: none; }

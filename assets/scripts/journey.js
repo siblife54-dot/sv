@@ -3,12 +3,9 @@ const scene = document.querySelector(".journey-scene");
 if (scene) {
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const mobile = window.matchMedia("(max-width: 700px)");
-  const replay = scene.querySelector(".journey-replay");
-  const map = scene.querySelector(".journey-map");
   let frame = 0;
   let hasPlayed = false;
   let onScreen = false;
-  let running = false;
   const geometries = new Map();
 
   function geometry() {
@@ -39,8 +36,6 @@ if (scene) {
   function stop(arrived = false) {
     cancelAnimationFrame(frame);
     frame = 0;
-    running = false;
-    replay.firstChild.textContent = "Повторить путь ";
     scene.classList.toggle("is-arrived", arrived);
     geometries.forEach(({ signal, trace, impulse, nodes }) => {
       signal.setAttribute("hidden", "");
@@ -57,9 +52,7 @@ if (scene) {
     const { path, length, signal, trace, impulse, nodes } = geometry();
     const started = performance.now();
     const duration = 4600;
-    running = true;
     hasPlayed = true;
-    replay.firstChild.textContent = "Остановить движение ";
     signal.removeAttribute("hidden");
     trace.style.opacity = ".45";
     impulse.style.opacity = ".9";
@@ -84,19 +77,11 @@ if (scene) {
     frame = requestAnimationFrame(draw);
   }
 
-  replay.hidden = motion.matches;
-  replay.addEventListener("click", () => {
-    if (running) stop();
-    else {
-      if (!motion.matches) map.scrollIntoView({ block: "center", behavior: "smooth" });
-      play();
-    }
-  });
   scene.querySelectorAll(".journey-choice").forEach((choice) => {
     choice.addEventListener("change", () => stop());
     choice.addEventListener("focus", () => stop());
   });
-  motion.addEventListener("change", () => { stop(); replay.hidden = motion.matches; });
+  motion.addEventListener("change", () => stop());
   mobile.addEventListener("change", () => stop());
   document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
   if ("IntersectionObserver" in window) {
