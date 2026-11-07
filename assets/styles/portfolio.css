@@ -31,8 +31,50 @@
 .case-index a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-size: 14px; text-decoration: none; border-bottom: 1px solid transparent; }
 .case-index a:hover { border-color: currentColor; }
 /* Each project remains a complete, visible card in the document flow. */
-.case-list { display: grid; gap: 28px; margin-top: 28px; }
-.case-card { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: var(--case-space); padding: clamp(24px, 3vw, 40px); border: 1px solid var(--line); border-radius: var(--case-radius); background: var(--case-surface); scroll-margin-top: 28px; }
+.case-list { display: grid; gap: clamp(44px, 6vw, 80px); margin-top: 28px; }
+.case-card {
+  --case-accent: 135 151 205;
+  --case-edge: .38;
+  --case-halo: .12;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: var(--case-space);
+  padding: clamp(24px, 3vw, 40px);
+  border: 1px solid transparent;
+  border-radius: var(--case-radius);
+  background: linear-gradient(var(--case-surface), var(--case-surface)) padding-box,
+    linear-gradient(135deg, rgb(var(--case-accent) / var(--case-edge)), #34466455 45%, rgb(var(--case-accent) / .22)) border-box;
+  box-shadow: 0 12px 44px -18px rgb(var(--case-accent) / var(--case-halo));
+  scroll-margin-top: 28px;
+  transition: box-shadow 250ms ease;
+}
+.case-card:nth-child(-n + 3) { --case-edge: .6; --case-halo: .21; }
+#vremya-dela { --case-accent: 155 144 225; }
+#umnaya-shkola { --case-accent: 130 167 231; }
+#konoplev { --case-accent: 144 153 224; }
+#zvezdochka { --case-accent: 139 144 190; }
+#aviator { --case-accent: 128 156 195; }
+/* A masked highlight travels over the border only; content stays untouched. */
+@supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
+  .case-card::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(115deg, transparent 35%, rgb(var(--case-accent) / .8) 48%, #e8efff 50%, transparent 65%) 150% 0 / 250% 100%;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .case-card:hover { box-shadow: 0 16px 52px -16px rgb(var(--case-accent) / .28); }
+}
 .case-info, .case-report { min-width: 0; }
 .case-kind { margin-top: 16px !important; font-size: 14px; line-height: 1.7; color: var(--muted); }
 .case-period { margin-top: 16px !important; font-size: 14px; line-height: 1.6; }
@@ -101,7 +143,17 @@ body:has(.media-dialog[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) {
   .portfolio-intro.entered h2 { animation: portfolio-arrive 700ms cubic-bezier(.16, 1, .3, 1); }
   .media-dialog[open] { animation: evidence-in 240ms cubic-bezier(.16, 1, .3, 1); }
+  .case-card.case-revealed { animation: case-arrive 650ms cubic-bezier(.16, 1, .3, 1); }
+  .case-card.case-revealed::before { animation: case-border-glint 1000ms 80ms ease-out; }
 }
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) and (min-width: 701px) {
+  .case-card { transition: box-shadow 250ms ease, translate 250ms ease; }
+  .case-card:hover { translate: 0 -3px; }
+}
+@keyframes case-arrive { from { opacity: .72; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes case-arrive-still { from { opacity: .82; } to { opacity: 1; } }
+@keyframes case-border-glint { 0% { opacity: 0; background-position: 150% 0; } 20% { opacity: .7; } 100% { opacity: 0; background-position: -150% 0; } }
+@keyframes case-border-flash { 0%, 100% { opacity: 0; } 35% { opacity: .5; } }
 @keyframes evidence-in { from { opacity: .65; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes portfolio-arrive { from { opacity: .65; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 1100px) {
@@ -128,6 +180,13 @@ body:has(.media-dialog[open]) { overflow: hidden; }
 @media (max-width: 600px) {
   .testimonials-grid { grid-template-columns: 1fr; }
   .standalone-audio { grid-template-columns: 1fr; gap: 24px; padding: 24px; }
+}
+@media (max-width: 700px) {
+  .case-card { box-shadow: 0 8px 24px -16px rgb(var(--case-accent) / .2); }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  .case-card.case-revealed { animation-name: case-arrive-still; }
+  .case-card.case-revealed::before { animation: case-border-flash 700ms ease-out; }
 }
 @media (max-width: 520px) {
   .portfolio { padding-top: 72px; padding-bottom: 32px; }

@@ -126,4 +126,14 @@ if ("IntersectionObserver" in window && !reducedMotion.matches) {
     });
   }, { threshold: .15 });
   document.querySelectorAll(".portfolio-intro").forEach((element) => observer.observe(element));
+
+  // Each card gets one finite entrance; content is visible even without JS.
+  const caseObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("case-revealed");
+      caseObserver.unobserve(entry.target);
+    });
+  }, { threshold: .08, rootMargin: "0px 0px -6% 0px" });
+  document.querySelectorAll(".case-card").forEach((card) => caseObserver.observe(card));
 }
