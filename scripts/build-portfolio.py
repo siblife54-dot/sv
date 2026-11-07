@@ -89,7 +89,7 @@ html = f'''{START}
         <header class="portfolio-intro">
           <h2 id="portfolio-title">Я знаю, как заинтересовать родителей.<br><span>И могу подтвердить это результатами.</span></h2>
           <div class="portfolio-context"><p>С 2019 года занимаюсь интернет-маркетингом. Одно из основных направлений — детские проекты. За эти годы хорошо изучил родительскую аудиторию: её потребности и то, как она принимает решения.</p>
-          <ol class="approach"><li><strong>Реклама</strong><span>Привлекаем заинтересованных родителей</span></li><li><strong>Запись</strong><span>Помогаем довести обращение до занятия</span></li><li><strong>Аналитика</strong><span>Считаем стоимость фактического посещения</span></li></ol></div>
+          <ol class="approach"><li><strong>Реклама</strong><span>Получаем целевые обращения</span></li><li><strong>Запись</strong><span>Помогаем довести обращение до занятия</span></li><li><strong>Аналитика</strong><span>Считаем стоимость фактического посещения</span></li></ol></div>
         </header>
         <div class="portfolio-heading"><h2>Опыт в детских проектах</h2><p>Ниже — результаты продвижения детских проектов, преимущественно лагерей. Цифры показывают заявки и обращения, а не продажи или посещения занятий.</p></div>
         <nav class="case-index" aria-label="Перейти к кейсу">{nav}</nav>
@@ -102,7 +102,7 @@ html = f'''{START}
         <a class="portfolio-outro" href="https://vk.ru/reklama_lager"><span>Больше проектов и отзывов —<br> в моём VK-сообществе</span>{icon('arrow')}</a>
         {(ROOT / "templates/journey.html").read_text()}
         <section class="final-cta" id="discuss" aria-labelledby="final-cta-title">
-          <div class="final-cta-copy"><h2 id="final-cta-title">Обсудим набор<br>в ваш центр?</h2><p>Посмотрим, как устроено привлечение, где теряются обращения и как доводить больше родителей до пробных занятий.</p></div>
+          <div class="final-cta-copy"><h2 id="final-cta-title">Обсудим набор<br>в ваш центр?</h2><p>Посмотрим, как сейчас устроен набор учеников, где теряются обращения и что поможет увеличить число посещений пробных занятий.</p></div>
           <a class="button button-primary" href="https://t.me/igornbk">Обсудить набор учеников {icon('arrow')}</a>
         </section>
       </section>
